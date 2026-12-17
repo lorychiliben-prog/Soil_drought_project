@@ -14,4 +14,34 @@ def simulate_soil_water(weather, capacity=100.0, initial_storage=50.0):
     Return :
         New DataFrame with soil_water_mm, actual_et_mm, overflow_mm, soil_fraction, dry_flag.
     """
-    raise NotImplementedError
+    """Return new DataFrame with daily soil balance."""
+
+    if capacity <= 0 or not 0 <= initial_storage <= capacity:
+        raise ValueError("Bad initial conditions")
+
+    result = weather.copy()
+
+    storage = float(initial_storage)
+
+    stores, actual_ets, overflows = [], [], []
+
+    for row in result.itertuples(index=False):
+        storage, actual_et, overflow = update_soil_water(storage, row.rain_mm, row.et0_mm, capacity)
+
+        stores.append(storage)
+
+        actual_ets.append(actual_et)
+
+        overflows.append(overflow)
+
+    result["soil_water_mm"] = stores
+
+    result["actual_et_mm"] = actual_ets
+
+    result["overflow_mm"] = overflows
+
+    result["soil_fraction"] = (result["soil_water_mm"] / capacity)
+
+    result["dry_flag"] = result["soil_fraction"] < 0.30
+
+    return result
