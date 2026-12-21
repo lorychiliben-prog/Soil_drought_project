@@ -1,0 +1,2 @@
+# Install the local model package and both standalone applications.
+-e .[dashboard,api]

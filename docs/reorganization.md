@@ -1,0 +1,72 @@
+# Organization notes
+
+Source: <https://github.com/lorychiliben-prog/Soil_drought_project.git>
+
+Downloaded revision: `312105da231c631a93137aaab1f8de33e90cee57`.
+
+All 25 project files have been retained. The source also tracked four local
+Python environments (`.venv/`, `meddroughtpy/.venv/`, `python_class/`, and
+`simulation_secheresse/venv/`) and macOS metadata. Those 51,478 entries are
+excluded from the reorganized working tree. They remain in the downloaded Git
+history. Recreate an environment using the dependency declarations instead of
+reusing the original machine's binaries.
+
+The original `Homeworks 21:10:2026` directory cannot be checked out on Windows
+because its name contains colons. Its six files now live in
+`exercises/rainfall_2026_10_21/` with `.py` extensions: inspection showed
+they are Python plotting scripts, despite their original `.png` names.
+
+| Original location | New location |
+| --- | --- |
+| `application.py` | `apps/dashboard.py` |
+| `simulation_secheresse/main.py` | `apps/api.py` |
+| `meddroughtpy/*.py` | `src/meddroughtpy/` |
+| `starter_demo.py` | `examples/monthly_balance.py` |
+| `Math_tools.py` | `exercises/math_tools.py` |
+| `main.py` | `exercises/multiplication_and_factorials.py` |
+| `exercice_complexes.py` | `exercises/complex_numbers.py` |
+| `find_drier_place function.py` | `exercises/find_drier_place.py` |
+| `marseille_practice_2025.csv` | `data/raw/marseille_practice_2025.csv` |
+| `meddroughtpy/data/marseille_weather.csv` | `data/raw/marseille_weather.csv` |
+| `Figure_1.png` | `reports/figures/monthly_soil_balance.png` |
+| `Homeworks 21:10:2026/*.png` (Python source) | `exercises/rainfall_2026_10_21/*.py` |
+| `Homeworks - Part 1.pages` | `docs/coursework/homeworks_part_1.pages` |
+| `python_test_results.pdf` | `docs/coursework/python_test_results.pdf` |
+| `Projet_Streamlit` (empty placeholder) | `docs/coursework/projet_streamlit` |
+| `meddroughtpy/requirements.txt` | `requirements/model.txt` |
+
+The exact file mapping is in [reorganization.json](reorganization.json).
+The monthly demo's CSV path and the arithmetic exercise's broken imports were
+updated for the new layout. Other original source files, datasets, and binary
+artifacts were retained byte for byte. Package markers, metadata, ignore rules,
+and documentation were added; unfinished model functions were preserved.
+
+To inspect an original text file without checking out its old path:
+
+```sh
+git show 312105da231c631a93137aaab1f8de33e90cee57:starter_demo.py
+```
+
+The reorganization is recorded in focused local commits. No changes were pushed
+to GitHub.
+
+## Verification
+
+Checked with Python 3.12 on Windows:
+
+- Editable package installation and imports passed.
+- All 21 Python source files passed syntax parsing.
+- The monthly demo ran from outside the repository, and its twelve calculated
+  storage values stayed within the soil capacity.
+- All six rainfall plotting scripts and all three basic exercise scripts ran.
+- FastAPI request checks passed for the home route, simulation results,
+  OpenAPI schema, and missing-field validation.
+- Streamlit's application test passed for rendering, changing sliders, and
+  pressing the simulation button.
+- All 25 mapped original files were checked against the downloaded revision;
+  23 have identical contents and two contain the documented path/import fixes.
+
+These checks do not complete or validate the unfinished daily model. A local
+`.venv` was created for verification using the machine's existing scientific
+Python packages plus the application dependencies. The setup instructions in
+the README describe creating a fresh environment.

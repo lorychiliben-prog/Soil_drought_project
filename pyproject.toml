@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meddroughtpy"
+version = "0.1.0"
+description = "Educational Mediterranean soil-water modelling exercises"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas", "matplotlib"]
+
+[project.optional-dependencies]
+dashboard = ["streamlit"]
+api = ["fastapi", "uvicorn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
