@@ -4,7 +4,7 @@ Source: <https://github.com/lorychiliben-prog/Soil_drought_project.git>
 
 Downloaded revision: `312105da231c631a93137aaab1f8de33e90cee57`.
 
-All 25 project files have been retained. The source also tracked four local
+All 25 project files have been retained or consolidated. The source also tracked four local
 Python environments (`.venv/`, `meddroughtpy/.venv/`, `python_class/`, and
 `simulation_secheresse/venv/`) and macOS metadata. Those 51,478 entries are
 excluded from the reorganized working tree. They remain in the downloaded Git
@@ -33,13 +33,15 @@ they are Python plotting scripts, despite their original `.png` names.
 | `Homeworks - Part 1.pages` | `docs/coursework/homeworks_part_1.pages` |
 | `python_test_results.pdf` | `docs/coursework/python_test_results.pdf` |
 | `Projet_Streamlit` (empty placeholder) | `docs/coursework/projet_streamlit` |
-| `meddroughtpy/requirements.txt` | `requirements/model.txt` |
+| `meddroughtpy/requirements.txt` | `requirements.txt` (consolidated) |
 
 The exact file mapping is in [reorganization.json](reorganization.json).
 The monthly demo's CSV path and the arithmetic exercise's broken imports were
 updated for the new layout. Other original source files, datasets, and binary
 artifacts were retained byte for byte. Package markers, metadata, ignore rules,
 and documentation were added; unfinished model functions were preserved.
+The original model dependency list is now consolidated into the root
+`requirements.txt`, which installs the dependencies declared in `pyproject.toml`.
 
 To inspect an original text file without checking out its old path:
 
@@ -64,7 +66,8 @@ Checked with Python 3.12 on Windows:
 - Streamlit's application test passed for rendering, changing sliders, and
   pressing the simulation button.
 - All 25 mapped original files were checked against the downloaded revision;
-  23 have identical contents and two contain the documented path/import fixes.
+  22 have identical contents, two contain the documented path/import fixes,
+  and the dependency list is consolidated into the root requirements file.
 
 These checks do not complete or validate the unfinished daily model. A local
 `.venv` was created for verification using the machine's existing scientific

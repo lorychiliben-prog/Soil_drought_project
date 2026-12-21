@@ -13,7 +13,6 @@ docs/                   Project notes and original coursework documents
 examples/               Runnable monthly soil-water plotting demo
 exercises/              Python basics and rainfall plotting exercises
 reports/figures/        Original rendered soil-water plot
-requirements/           Original model dependency list
 src/meddroughtpy/        Daily soil-water model and analysis scaffolding
 pyproject.toml          Package metadata and dependency groups
 requirements.txt        Install the package and both applications
@@ -47,6 +46,8 @@ For only the model and plotting dependencies, install with
 `python -m pip install -e ".[dashboard]"` or
 `python -m pip install -e ".[api]"`. Dependency versions are currently unpinned,
 matching the original project; this is not a locked environment.
+The root `requirements.txt` is the single requirements file; it installs all
+dependencies declared in `pyproject.toml`, including both applications.
 
 ## Run
 

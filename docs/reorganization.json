@@ -23,7 +23,7 @@
     "meddroughtpy/main.py": "src/meddroughtpy/main.py",
     "meddroughtpy/model.py": "src/meddroughtpy/model.py",
     "meddroughtpy/plots.py": "src/meddroughtpy/plots.py",
-    "meddroughtpy/requirements.txt": "requirements/model.txt",
+    "meddroughtpy/requirements.txt": "requirements.txt",
     "python_test_results.pdf": "docs/coursework/python_test_results.pdf",
     "simulation_secheresse/main.py": "apps/api.py",
     "starter_demo.py": "examples/monthly_balance.py"
