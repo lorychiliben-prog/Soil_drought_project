@@ -1,0 +1,7 @@
+# Keep source and CSV bytes stable across Windows, macOS, and Linux.
+* -text
+
+# Treat actual binary artifacts as binary in Git diffs and merges.
+*.png binary
+*.pdf binary
+*.pages binary
