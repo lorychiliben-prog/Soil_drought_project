@@ -13,7 +13,7 @@ reusing the original machine's binaries.
 
 The original `Homeworks 21:10:2026` directory cannot be checked out on Windows
 because its name contains colons. Its six files now live in
-`exercises/rainfall_2026_10_21/` with `.py` extensions: inspection showed
+`class/homework/rainfall_2026_10_21/` with `.py` extensions: inspection showed
 they are Python plotting scripts, despite their original `.png` names.
 
 | Original location | New location |
@@ -21,21 +21,23 @@ they are Python plotting scripts, despite their original `.png` names.
 | `application.py` | `apps/dashboard.py` |
 | `simulation_secheresse/main.py` | `apps/api.py` |
 | `meddroughtpy/*.py` | `src/meddroughtpy/` |
-| `starter_demo.py` | `examples/monthly_balance.py` |
-| `Math_tools.py` | `exercises/math_tools.py` |
-| `main.py` | `exercises/multiplication_and_factorials.py` |
-| `exercice_complexes.py` | `exercises/complex_numbers.py` |
-| `find_drier_place function.py` | `exercises/find_drier_place.py` |
-| `marseille_practice_2025.csv` | `data/raw/marseille_practice_2025.csv` |
+| `starter_demo.py` | `class/tutorials/monthly_balance.py` |
+| `Math_tools.py` | `class/exercises/math_tools.py` |
+| `main.py` | `class/exercises/multiplication_and_factorials.py` |
+| `exercice_complexes.py` | `class/exercises/complex_numbers.py` |
+| `find_drier_place function.py` | `class/exercises/find_drier_place.py` |
+| `marseille_practice_2025.csv` | `class/data/marseille_practice_2025.csv` |
 | `meddroughtpy/data/marseille_weather.csv` | `data/raw/marseille_weather.csv` |
-| `Figure_1.png` | `reports/figures/monthly_soil_balance.png` |
-| `Homeworks 21:10:2026/*.png` (Python source) | `exercises/rainfall_2026_10_21/*.py` |
-| `Homeworks - Part 1.pages` | `docs/coursework/homeworks_part_1.pages` |
-| `python_test_results.pdf` | `docs/coursework/python_test_results.pdf` |
-| `Projet_Streamlit` (empty placeholder) | `docs/coursework/projet_streamlit` |
+| `Figure_1.png` | `class/figures/monthly_soil_balance.png` |
+| `Homeworks 21:10:2026/*.png` (Python source) | `class/homework/rainfall_2026_10_21/*.py` |
+| `Homeworks - Part 1.pages` | `class/homework/documents/homeworks_part_1.pages` |
+| `python_test_results.pdf` | `class/homework/documents/python_test_results.pdf` |
+| `Projet_Streamlit` (empty placeholder) | `class/homework/documents/projet_streamlit` |
 | `meddroughtpy/requirements.txt` | `requirements.txt` (consolidated) |
 
 The exact file mapping is in [reorganization.json](reorganization.json).
+Tutorials, homework, basic exercises, and their practice data and plot are
+grouped under `class/`; see [the class guide](../class/README.md).
 The monthly demo's CSV path and the arithmetic exercise's broken imports were
 updated for the new layout. Other original source files, datasets, and binary
 artifacts were retained byte for byte. Package markers, metadata, ignore rules,

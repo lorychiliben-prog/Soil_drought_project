@@ -8,11 +8,9 @@ a small FastAPI simulation, and an unfinished daily soil-water model.
 
 ```text
 apps/                   Streamlit dashboard and FastAPI application
-data/raw/               Original monthly and daily weather CSV files
-docs/                   Project notes and original coursework documents
-examples/               Runnable monthly soil-water plotting demo
-exercises/              Python basics and rainfall plotting exercises
-reports/figures/        Original rendered soil-water plot
+class/                  Tutorials, homework, exercises, and practice resources
+data/raw/               Daily weather CSV file for the project model
+docs/                   Project organization notes and file mapping
 src/meddroughtpy/        Daily soil-water model and analysis scaffolding
 pyproject.toml          Package metadata and dependency groups
 requirements.txt        Install the package and both applications
@@ -55,17 +53,17 @@ Run these commands from the repository root with the environment active.
 
 | Task | Command |
 | --- | --- |
-| Monthly CSV and soil-water plot | `python examples/monthly_balance.py` |
+| Monthly CSV and soil-water plot | `python class/tutorials/monthly_balance.py` |
 | Streamlit parameter form | `python -m streamlit run apps/dashboard.py` |
 | FastAPI drought simulation | `python -m uvicorn apps.api:app --reload` |
-| Multiplication and factorial exercise | `python -m exercises.multiplication_and_factorials` |
-| Rainfall comparison exercise | `python -m exercises.find_drier_place` |
-| Complex-number exercise | `python -m exercises.complex_numbers` |
-| Rainfall plotting exercise | `python exercises/rainfall_2026_10_21/01_monthly_rainfall.py` |
+| Multiplication and factorial exercise | `python class/exercises/multiplication_and_factorials.py` |
+| Rainfall comparison exercise | `python class/exercises/find_drier_place.py` |
+| Complex-number exercise | `python class/exercises/complex_numbers.py` |
+| Rainfall plotting exercise | `python class/homework/rainfall_2026_10_21/01_monthly_rainfall.py` |
 
 The monthly demo reads its CSV relative to the script, so its data path also
 works when launched from another directory. It displays a plot interactively.
-The six rainfall plotting exercises are in `exercises/rainfall_2026_10_21/`;
+The six rainfall plotting exercises are in `class/homework/rainfall_2026_10_21/`;
 they were Python source files incorrectly named `.png` in the original repository.
 For a noninteractive smoke check in PowerShell, set `$env:MPLBACKEND = "Agg"`
 before running it, then use `Remove-Item Env:MPLBACKEND` afterwards.
@@ -81,7 +79,7 @@ message. It is not connected to the HTTP simulation. The HTTP application serves
 
 ## Data and current limitations
 
-- `data/raw/marseille_practice_2025.csv` contains synthetic monthly practice
+- `class/data/marseille_practice_2025.csv` contains synthetic monthly practice
   values, not measured Marseille observations.
 - `data/raw/marseille_weather.csv` contains the original daily weather table
   with `date`, `rain_mm`, `et0_mm`, and `temp_c` columns. Its provenance is not
@@ -96,3 +94,4 @@ message. It is not connected to the HTTP simulation. The HTTP application serves
 
 See [the organization notes](docs/reorganization.md) for what moved and how the
 original files can be recovered from Git history.
+The [class material guide](class/README.md) lists the tutorials and homework.
