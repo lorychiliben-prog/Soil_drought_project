@@ -39,8 +39,9 @@ The exact file mapping is in [reorganization.json](reorganization.json).
 Tutorials, homework, basic exercises, and their practice data and plot are
 grouped under `class/`; see [the class guide](../class/README.md).
 The monthly demo's CSV path and the arithmetic exercise's broken imports were
-updated for the new layout. Other original source files, datasets, and binary
-artifacts were retained byte for byte. Package markers, metadata, ignore rules,
+updated for the new layout. During the initial organization, other original
+source files, datasets, and binary artifacts were retained byte for byte.
+Package markers, metadata, ignore rules,
 and documentation were added; unfinished model functions were preserved.
 The original model dependency list is now consolidated into the root
 `requirements.txt`, which installs the dependencies declared in `pyproject.toml`.
@@ -51,10 +52,9 @@ To inspect an original text file without checking out its old path:
 git show 312105da231c631a93137aaab1f8de33e90cee57:starter_demo.py
 ```
 
-The reorganization is recorded in focused local commits. No changes were pushed
-to GitHub.
+The reorganization and subsequent updates are recorded in focused commits.
 
-## Verification
+## Initial organization verification
 
 Checked with Python 3.12 on Windows:
 
@@ -68,10 +68,19 @@ Checked with Python 3.12 on Windows:
 - Streamlit's application test passed for rendering, changing sliders, and
   pressing the simulation button.
 - All 25 mapped original files were checked against the downloaded revision;
-  22 have identical contents, two contain the documented path/import fixes,
-  and the dependency list is consolidated into the root requirements file.
+  22 had identical contents, two contained the documented path/import fixes,
+  and the dependency list was consolidated into the root requirements file.
 
 These checks do not complete or validate the unfinished daily model. A local
 `.venv` was created for verification using the machine's existing scientific
 Python packages plus the application dependencies. The setup instructions in
 the README describe creating a fresh environment.
+
+## Remote updates
+
+Merged remote commit `9878da59` (`update plots`) into the reorganized package.
+It adds monthly summaries, dry-day counting, plotting, and pipeline orchestration.
+Package imports and data/output paths were adapted to the new layout, completed
+functions no longer raise placeholder errors, and the isolated analysis example
+runs only when invoked directly. The data loader and daily water update remain
+unfinished.

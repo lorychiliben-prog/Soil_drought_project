@@ -84,10 +84,11 @@ message. It is not connected to the HTTP simulation. The HTTP application serves
 - `data/raw/marseille_weather.csv` contains the original daily weather table
   with `date`, `rain_mm`, `et0_mm`, and `temp_c` columns. Its provenance is not
   documented in the source repository.
-- The daily package still contains `NotImplementedError` in data loading,
-  the daily water update, analysis, plotting, and orchestration. The supplied
-  simulation loop depends on the unfinished daily update and cannot yet run
-  end to end. These are retained coursework tasks.
+- The daily package still contains `NotImplementedError` in data loading and
+  the daily water update. Monthly summaries, dry-day counting, plotting, and
+  orchestration are implemented, but the pipeline cannot yet run end to end
+  until the two remaining coursework tasks are completed. The pipeline uses
+  `data/raw/marseille_weather.csv` and writes results to `outputs/`.
 - The arithmetic exercise's factorial helper assumes a positive integer.
 - The supplied applications retain their original behaviour; the HTTP model
   performs a simple linear moisture loss calculation.
