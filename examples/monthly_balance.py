@@ -1,12 +1,13 @@
 """Five-minute opening demo: CSV -> monthly soil balance -> graph.
-Use with marseille_practice_2025.csv in the same folder.
+Uses data/raw/marseille_practice_2025.csv relative to the repository.
 Data are synthetic practice values, NOT measured Marseille observations.
 """
 import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-weather = pd.read_csv(Path(__file__).with_name('marseille_practice_2025.csv'))
+data_path = Path(__file__).resolve().parents[1] / 'data' / 'raw' / 'marseille_practice_2025.csv'
+weather = pd.read_csv(data_path)
 print(weather.head())  # Explore the first five rows
 months = weather['month'].tolist()
 rain = weather['rainfall_mm'].tolist()
