@@ -5,7 +5,15 @@ def update_soil_water(storage, rain, et0, capacity):
     Return :
         (new_storage, actual_et, overflow), all in mm.
     """
-    raise NotImplementedError
+    """ Compute one-day bounded bucket balance."""
+    if capacity <= 0 or not 0 <= storage <= capacity:
+        raise ValueError("Negative input")
+    available = storage + rain
+    actual_et = min(et0, available)
+    remaining = available - actual_et
+    new_storage = min(capacity, remaining)
+    overflow = max(0, remaining - capacity)
+    return new_storage, actual_et, overflow
 
 def simulate_soil_water(weather, capacity=100.0, initial_storage=50.0):
     """ Apply the one-day update to each weather row in sequence.
@@ -14,7 +22,7 @@ def simulate_soil_water(weather, capacity=100.0, initial_storage=50.0):
     Return :
         New DataFrame with soil_water_mm, actual_et_mm, overflow_mm, soil_fraction, dry_flag.
     """
-    """Return new DataFrame with daily soil balance."""
+    """ Return new DataFrame with daily soil balance."""
 
     if capacity <= 0 or not 0 <= initial_storage <= capacity:
         raise ValueError("Bad initial conditions")
