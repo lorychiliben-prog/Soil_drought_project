@@ -20,5 +20,8 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Regenerated simulation outputs; supplied figures stay in reports/figures/.
+# Teaching materials stay on the local computer.
+/class/
+
+# Regenerated simulation and verification outputs.
 outputs/
