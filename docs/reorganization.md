@@ -4,7 +4,7 @@ Source: <https://github.com/lorychiliben-prog/Soil_drought_project.git>
 
 Downloaded revision: `312105da231c631a93137aaab1f8de33e90cee57`.
 
-All 25 project files have been retained or consolidated. The source also tracked four local
+All 25 original project files have been retained locally or consolidated. The source also tracked four local
 Python environments (`.venv/`, `meddroughtpy/.venv/`, `python_class/`, and
 `simulation_secheresse/venv/`) and macOS metadata. Those 51,478 entries are
 excluded from the reorganized working tree. They remain in the downloaded Git
@@ -37,7 +37,10 @@ they are Python plotting scripts, despite their original `.png` names.
 
 The exact file mapping is in [reorganization.json](reorganization.json).
 Tutorials, homework, basic exercises, and their practice data and plot are
-grouped under `class/`; see [the class guide](../class/README.md).
+grouped locally under `class/`. This directory is ignored and removed from
+Git tracking; its paths in the mapping describe local files, not files supplied
+by a fresh clone. Existing Git history still contains previously tracked class
+material. No history rewrite is part of this cleanup.
 The monthly demo's CSV path and the arithmetic exercise's broken imports were
 updated for the new layout. During the initial organization, other original
 source files, datasets, and binary artifacts were retained byte for byte.
@@ -82,5 +85,9 @@ Merged remote commit `9878da59` (`update plots`) into the reorganized package.
 It adds monthly summaries, dry-day counting, plotting, and pipeline orchestration.
 Package imports and data/output paths were adapted to the new layout, completed
 functions no longer raise placeholder errors, and the isolated analysis example
-runs only when invoked directly. The data loader and daily water update remain
-unfinished.
+runs only when invoked directly.
+
+Pulled commit `96aa6bf9` (`update soil_water`) on 22 December 2026. Lorenzo's
+daily water update now passes the four hand-calculated cases and the three-day
+simulation trace. The weather loader remains unfinished. Negative rain/ET0 and
+nonfinite water inputs still need explicit validation in the daily helper.

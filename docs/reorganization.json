@@ -28,6 +28,9 @@
     "simulation_secheresse/main.py": "apps/api.py",
     "starter_demo.py": "class/tutorials/monthly_balance.py"
   },
+  "local_only_prefixes": [
+    "class/"
+  ],
   "excluded_environment_directories": [
     ".venv",
     "meddroughtpy/.venv",
