@@ -1,0 +1,9 @@
+import pandas as pd
+
+w = pd.read_csv(
+    "/Users/lorenzo/Desktop/Chandrasekar/data/raw/marseille_weather.csv",
+    parse_dates=["date"]
+)
+print(w.shape)
+print(w["date"].iloc[0].date())
+print(round(w["rain_mm"].sum(), 1))
