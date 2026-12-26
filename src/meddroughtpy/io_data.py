@@ -1,3 +1,7 @@
+from math import isfinite
+
+import pandas as pd
+
 def load_weather(path):
     """ Read daily weather data, validate it, sort it by date
     Args :

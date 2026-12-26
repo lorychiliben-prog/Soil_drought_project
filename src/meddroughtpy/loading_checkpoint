@@ -6,4 +6,4 @@ w = pd.read_csv(
 )
 print(w.shape)
 print(w["date"].iloc[0].date())
-print(round(w["rain_mm"].sum(), 1))
+print(round(w["rain_mm"].sum(), 0))
