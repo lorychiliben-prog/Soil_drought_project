@@ -1,12 +1,15 @@
 from math import isfinite
 
 def apply_weather_scenario(weather, rain_factor=1.0, et0_factor=1.0):
-    """ Return a scaled copy of daily weather.
+    """ Scale validated daily weather without changing the original.
     Args :
-    validated weather and nonnegative factors.
+    weather: Validated daily weather DataFrame.
+    rain_factor, et0_factor: Finite nonnegative multipliers.
     Returns :
-    a new weather DataFrame.
+    New DataFrame with scaled rain_mm and et0_mm columns.
     Raises :
-    ValueError for invalid factors.
+    ValueError: Invalid factors or nonfinite scaled values.
+    """
+    """ Factors define scenarios, not a calibrated temperature/ET law.
     """
     raise NotImplementedError
