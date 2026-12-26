@@ -1,18 +1,39 @@
 def update_soil_water(storage, rain, et0, capacity):
-    """ Compute one day of the bounded soil-water balance.
+    """ Calculate one day of the bounded soil-water balance.
     Args :
-        storage, rain, et0, capacity: millimetres; capacity > 0.
+        storage, rain, et0, capacity: Water depths in mm for one day.
+        Require finite values, capacity > 0 and 0 <= storage <= capacity.
+        Rain and ET0 must be nonnegative.
     Return :
-        (new_storage, actual_et, overflow), all in mm.
+        Tuple (new_storage, actual_et, overflow), all in mm.
+    Raises :
+        ValueError: Invalid inputs or an overflowing combined input.
     """
-    """ Compute one-day bounded bucket balance."""
+    """ Rain enters, available water meets ET demand, then excess leaves.
+        This daily convention does not resolve timing within a real storm.
+    """
+
+    values = (storage, rain, et0, capacity)
+    if any(isinstance(value, bool) for value in values):
+        raise ValueError("Water inputs must be numbers, not booleans")
+    try:
+        storage, rain, et0, capacity = map(float, values)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError("Water inputs must be finite numbers") from error
+    if not all(map(isfinite, (storage, rain, et0, capacity))):
+        raise ValueError("Water inputs must be finite numbers")
     if capacity <= 0 or not 0 <= storage <= capacity:
-        raise ValueError("Negative input")
+        raise ValueError("Require positive capacity and storage within capacity")
+    if rain < 0 or et0 < 0:
+        raise ValueError("Rain and ET0 must be nonnegative")
+
     available = storage + rain
+    if not isfinite(available):
+        raise ValueError("Combined water inputs are too large")
     actual_et = min(et0, available)
     remaining = available - actual_et
+    overflow = max(0.0, remaining - capacity)
     new_storage = min(capacity, remaining)
-    overflow = max(0, remaining - capacity)
     return new_storage, actual_et, overflow
 
 def simulate_soil_water(weather, capacity=100.0, initial_storage=50.0):
