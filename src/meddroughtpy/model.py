@@ -1,3 +1,5 @@
+from math import isfinite
+
 def update_soil_water(storage, rain, et0, capacity):
     """ Calculate one day of the bounded soil-water balance.
     Args :
