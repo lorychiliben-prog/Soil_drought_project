@@ -74,3 +74,62 @@ def main():
 
     first = weather["date"].min().date()
     last = weather["date"].max().date()
+    with st.form("parcel_scenario_form"):
+        period = st.date_input("Data range (choose a season or a continuous period)",
+                               value = (first, last), min_value=first, max_value=last)
+        capacity = st.number_input("Soil capacity (mm)", min_value=1.0, value=100.0)
+        initial = st.number_input("Initial soil water (mm)", min_value=0.0, value=50.0)
+        rain_factor = st.number_input("Rainfall factor", min_value=0.0, value=1.0)
+        et0_factor = st.number_input("ET0 demand factor", min_value=0.0, value=1.0)
+        submitted = st.form_submit_button("Run simulation")
+
+    if submitted:
+        if len(period) != 2:
+            st.error("Select both a start date and an end date.")
+        elif initial > capacity:
+            st.error("Initial water must not exceed soil capacity.")
+        else:
+            selected = weather.loc[
+                weather["date"].between(str(period[0]), str(period[1]))
+            ].copy()
+            if selected.empty:
+                st.error("The selected period has no weather records.")
+            else:
+                try:
+                    scenario = apply_weather_scenario(selected, rain_factor, et0_factor)
+                    result = run_parcel_simulation(scenario, capacity, initial)
+                except ValueError as error:
+                    st.error(str(error))
+                else:
+                    st.session_state["parcel_result"] = result
+                    st.session_state["parcel_scenario"] = {
+                        "start": str(period[0]), "end": str(period[1]),
+                        "rain_factor": rain_factor, "et0_factor": et0_factor,
+                    }
+
+    if "parcel_result" in st.session_state:
+        result = st.session_state["parcel_result"]
+        daily = result["daily"]
+        st.caption(f"Displayed scenario: {st.session_state['parcel_scenario']}")
+        st.caption(f"Model parameters: {result['parameters']}")
+        st.metric("Days below 30% of capacity", result["dry_days"])
+        st.subheader("Soil water (mm)")
+        st.line_chart(daily.set_index("date")[["soil_water_mm"]])
+        st.subheader("Daily rainfall (mm)")
+        st.bar_chart(daily.set_index("date")[["rain_mm"]])
+        if "temp_c" in daily.columns:
+            st.subheader("Recorded temperature (°C)")
+            st.line_chart(daily.set_index("date")[["temp_c"]])
+        st.write("Temperature is displayed as recorded. ET0 factors are scenario assumptions.")
+        st.subheader("Monthly water totals (mm)")
+        st.dataframe(result["monthly"])
+        st.download_button(
+            "Download daily results", data=daily.to_csv(index=False).encode("utf-8"),
+            file_name="parcel_simulation.csv", mime="text/csv",
+        )
+    render_species_catalog(BASE / "data" / "species.csv")
+    render_risk_information()
+
+
+if __name__ == "__main__":
+    main()
