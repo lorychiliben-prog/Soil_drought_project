@@ -63,3 +63,14 @@ def render_species_catalog(path):
 def main():
     """Collect a scenario and display real calculation from the shared model."""
     st.set_page_config(page_title="Lorenzo's soil parcel explorer", layout="wide")
+    st.title("Mediterranean soil parcel explorer")
+    render_project_profile()
+
+    try:
+        weather = load_weather(BASE / "data" / "raw" / "marseille_weather.csv")
+    except (OSError, ValueError) as error:
+        st.error(f"Cannot load weather: {error}")
+        return
+
+    first = weather["date"].min().date()
+    last = weather["date"].max().date()
